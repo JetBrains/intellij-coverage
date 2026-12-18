@@ -173,6 +173,9 @@ internal class CoverageRunTest(override val coverage: Coverage, override val tes
     fun testCoverageFeaturesIgnoreAnnotationInlined() = test("coverageFeatures.ignoreAnnotation.inlined")
 
     @Test
+    fun testCoverageFeaturesIgnoreAnnotationMangledName() = test("coverageFeatures.ignoreAnnotation.mangledName")
+
+    @Test
     fun testCoverageFeaturesIgnoreAnnotationMethod() = test("coverageFeatures.ignoreAnnotation.method")
 
     @Test

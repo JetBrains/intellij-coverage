@@ -101,6 +101,26 @@ public class FilteredMethodStorage {
     return false;
   }
 
+  /**
+   * Kotlin compiles a function with an inline class parameter as <code>foo-hash</code>,
+   * while its lambdas and local functions are named <code>foo_hash$...</code>, with every '-' replaced by '_'.
+   * Checks if a method is registered whose name, mapped this way, equals the provided name.
+   */
+  public synchronized boolean isMangledMethodNameRegistered(String owner, String methodName, boolean included) {
+    if (methodName.indexOf('_') < 0) return false;
+    Set<String> methods = included ? myIncludedMethods : myIgnoredMethods;
+    if (methods == null) return false;
+    String prefix = owner + "#";
+    for (String candidate : methods) {
+      if (!candidate.startsWith(prefix)) continue;
+      int descStart = candidate.indexOf('(', prefix.length());
+      if (descStart < 0) continue;
+      String name = candidate.substring(prefix.length(), descStart);
+      if (name.indexOf('-') >= 0 && name.replace('-', '_').equals(methodName)) return true;
+    }
+    return false;
+  }
+
   public void addIgnoredMethod(String owner, String methodSignature) {
     addMethod(owner, methodSignature, false);
   }
