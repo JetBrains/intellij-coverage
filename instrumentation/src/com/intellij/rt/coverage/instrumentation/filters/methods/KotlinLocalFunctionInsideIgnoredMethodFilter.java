@@ -31,6 +31,9 @@ import org.jetbrains.coverage.org.objectweb.asm.Opcodes;
  * <p>
  * In case of several methods with the same name, this check could be false positive:
  * adding ignore annotation to a <code>foo()V</code> method, local functions for <code>foo(I)V</code> will be also ignored.
+ * <p>
+ * A method with an inline class parameter is named <code>foo-hash</code>, but its local functions are named
+ * <code>foo_hash$...</code>, see {@link FilteredMethodStorage#isMangledMethodNameRegistered}.
  */
 public class KotlinLocalFunctionInsideIgnoredMethodFilter implements MethodFilter {
 
@@ -50,7 +53,8 @@ public class KotlinLocalFunctionInsideIgnoredMethodFilter implements MethodFilte
       if (idx < 0) return false;
       String outerMethodName = name.substring(0, idx);
       for (boolean included : new boolean[]{false, true}) {
-        if (storage.isMethodNameRegistered(className, outerMethodName, included)) {
+        if (storage.isMethodNameRegistered(className, outerMethodName, included)
+            || storage.isMangledMethodNameRegistered(className, outerMethodName, included)) {
           storage.addMethod(className, context.getMethodName() + context.getMethodDesc(), included);
           return !included;
         }
