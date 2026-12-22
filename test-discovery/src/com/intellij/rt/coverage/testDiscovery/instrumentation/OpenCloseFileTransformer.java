@@ -57,7 +57,7 @@ public class OpenCloseFileTransformer implements ClassFileTransformer {
 
   public byte[] transform(ClassLoader loader, String className, Class<?> classBeingRedefined, ProtectionDomain protectionDomain, byte[] classfileBuffer) {
     final ClassTransformation ct = myClassTransformations.get(className);
-    if (ct == null) return classfileBuffer;
+    if (ct == null) return null;
 
     ClassReader cr = new ClassReader(classfileBuffer);
     ClassWriter cw = new ClassWriter(cr, ClassWriter.COMPUTE_FRAMES);
