@@ -20,7 +20,6 @@ import org.codehaus.groovy.runtime.ResourceGroovyMethods
 import java.nio.file.Files
 
 repositories {
-  mavenCentral()
   maven { url "https://packages.jetbrains.team/maven/p/ij/intellij-dependencies" }
 }
 

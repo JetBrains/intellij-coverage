@@ -33,7 +33,7 @@ allprojects {
   group = "org.jetbrains.intellij.deps"
 
   repositories {
-    mavenCentral()
+    maven { url "https://cache-redirector.jetbrains.com/maven-central" }
   }
 
   apply plugin: 'java'

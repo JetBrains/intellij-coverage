@@ -15,7 +15,7 @@
  */
 
 repositories {
-    mavenCentral()
+    maven("https://cache-redirector.jetbrains.com/maven-central")
 }
 
 dependencies {

@@ -1,6 +1,10 @@
 import org.gradle.internal.jvm.Jvm
 
 pluginManagement {
+    repositories {
+        maven("https://cache-redirector.jetbrains.com/plugins.gradle.org/m2")
+    }
+
     val kotlinVersion: String? by settings
     val versionOrDefault = kotlinVersion ?: "2.0.0"
     val composeVersion = if (versionOrDefault.startsWith("1.8")) "1.6.0" else "1.6.11"
