@@ -98,6 +98,12 @@ internal class CoverageRunTest(override val coverage: Coverage, override val tes
     fun testCasesWhenEnum() = test("cases.whenEnum")
 
     @Test
+    fun testCasesWhenNullable() = test("cases.whenNullable")
+
+    @Test
+    fun testCasesWhenSealed() = test("cases.whenSealed")
+
+    @Test
     fun testCasesWhenString() = test("cases.whenString")
 
     @Test
